@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>綜所稅試算｜113年度綜合所得稅計算機</title>
+<meta name="description" content="台灣綜合所得稅試算：免稅額、標準/列舉扣除額、薪資特別扣除、稅率級距拆解、退稅補稅估算（113年度）。">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#16213a;--muted:#64748b;--accent:#1d4ed8;--accent2:#0ea5e9;--good:#15803d;--bad:#b91c1c;--warn:#b45309;--line:#e2e8f0;--radius:16px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#dbeafe, var(--bg) 320px);color:var(--ink)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 44px}
+header{text-align:center;padding:16px 0 4px}
+.logo{font-size:42px;line-height:1}
+h1{margin:8px 0 4px;font-size:30px}
+.sub{color:var(--muted);margin:0 0 6px}
+.year-badge{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
+.grid{display:grid;gap:16px;margin-top:16px}
+@media(min-width:820px){.grid{grid-template-columns:1.05fr .95fr;align-items:start}.sticky{position:sticky;top:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 8px 24px #1e3a8a14;margin-bottom:16px}
+.card h2{margin:0 0 6px;font-size:17px}
+.card .hint{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 12px}
+.field{margin:12px 0}
+.field label{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;margin-bottom:6px}
+.field label .cap{color:var(--muted);font-weight:400;font-size:12px;text-align:right}
+.input-wrap{display:flex;align-items:center;gap:6px}
+.input-wrap .unit{color:var(--muted);font-size:13px;flex:none}
+input[type=number],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;min-height:46px;background:#f8fafc;color:var(--ink);font-variant-numeric:tabular-nums}
+input:focus,select:focus{outline:2px solid var(--accent2);border-color:transparent;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;background:#eef2ff;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;appearance:none;border:0;background:transparent;border-radius:9px;padding:10px 4px;font-size:15px;cursor:pointer;color:var(--muted);min-height:44px}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--accent);font-weight:800;box-shadow:0 2px 8px #0002}
+details{border-top:1px dashed var(--line);margin-top:14px;padding-top:6px}
+summary{cursor:pointer;font-weight:700;font-size:15px;padding:8px 0;min-height:44px}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer;min-height:48px;flex:1}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+/* result */
+.result-hero{text-align:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:14px;padding:20px 12px}
+.result-hero .k{font-size:13px;opacity:.9;letter-spacing:.1em}
+.result-hero .v{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2}
+.result-hero .refund{font-size:17px;font-weight:800;margin-top:6px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.kpi .v{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi .k{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-size:12px;letter-spacing:.05em}
+tr.total td{font-weight:800;border-top:2px solid var(--line);border-bottom:0}
+.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:#eef2ff;margin:10px 0 4px}
+.bar>div{min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.assumptions{font-size:13.5px;line-height:1.85;color:#334155}
+.assumptions li{margin:2px 0}
+footer{color:var(--muted);font-size:13px;line-height:1.8;text-align:center;padding:8px}
+.warn-box{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.7;color:#92400e}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo" aria-hidden="true">🧾</div>
+  <h1>綜所稅試算</h1>
+  <p class="sub">輸入所得與扣除額，立即算出應納稅額、有效稅率與退（補）稅估計</p>
+  <span class="year-badge">適用：113 年度所得（2024 年所得，2025 年申報）</span>
+</header>
+
+<div class="grid">
+<div>
+  <section class="card" aria-label="基本資料與所得">
+    <h2>① 申報方式與所得</h2>
+    <div class="field">
+      <label>申報身分</label>
+      <div class="seg" id="maritalSeg" role="group" aria-label="申報身分">
+        <button type="button" data-v="single" aria-pressed="true">單身</button>
+        <button type="button" data-v="married" aria-pressed="false">有配偶（合併申報）</button>
+      </div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="salarySelf">本人薪資所得 <span class="cap">年薪總額</span></label>
+        <div class="input-wrap"><input type="number" id="salarySelf" min="0" step="1000" value="800000" inputmode="numeric"><span class="unit">元</span></div></div>
+      <div class="field" id="salarySpouseField" style="display:none"><label for="salarySpouse">配偶薪資所得</label>
+        <div class="input-wrap"><input type="number" id="salarySpouse" min="0" step="1000" value="0" inputmode="numeric"><span class="unit">元</span></div></div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="otherIncome">其他所得 <span class="cap">利息・租賃・執行業務等</span></label>
+        <div class="input-wrap"><input type="number" id="otherIncome" min="0" step="1000" value="0" inputmode="numeric"><span class="unit">元</span></div></div>
+      <div class="field"><label for="dividend">股利所得</label>
+        <div class="input-wrap"><input type="number" id="dividend" min="0" step="1000" value="0" inputmode="numeric"><span class="unit">元</span></div></div>
+    </div>
+    <div class="field" id="dividendModeField" style="display:none">
+      <label>股利計稅方式</label>
+      <div class="seg" id="dividendSeg" role="group" aria-label="股利計稅方式">
+        <button type="button" data-v="combined" aria-pressed="true">合併計稅（8.5% 抵減，上限 8 萬）</button>
+        <button type="button" data-v="separate" aria-pressed="false">分開計稅 28%</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="免稅額與扣除額">
+    <h2>② 扶養親屬與扣除額</h2>
+    <p class="hint">本人（及配偶）免稅額自動計入；以下填「扶養親屬」人數。免稅額每人 97,000 元，70 歲以上每人 145,500 元。</p>
+    <div class="two">
+      <div class="field"><label for="depUnder70">扶養親屬（未滿 70 歲）</label>
+        <div class="input-wrap"><input type="number" id="depUnder70" min="0" max="20" step="1" value="0" inputmode="numeric"><span class="unit">人</span></div></div>
+      <div class="field"><label for="depOver70">扶養親屬（70 歲以上）</label>
+        <div class="input-wrap"><input type="number" id="depOver70" min="0" max="20" step="1" value="0" inputmode="numeric"><span class="unit">人</span></div></div>
+    </div>
+    <div class="field">
+      <label>一般扣除額 <span class="cap">標準：單身 131,000／有配偶 262,000</span></label>
+      <div class="seg" id="deductSeg" role="group" aria-label="一般扣除額方式">
+        <button type="button" data-v="auto" aria-pressed="true">自動擇優</button>
+        <button type="button" data-v="standard" aria-pressed="false">標準扣除額</button>
+        <button type="button" data-v="itemized" aria-pressed="false">列舉扣除額</button>
+      </div>
+    </div>
+    <div class="field"><label for="itemized">列舉扣除額總額 <span class="cap">保險費・醫藥・捐贈・房貸利息・租金等合計</span></label>
+      <div class="input-wrap"><input type="number" id="itemized" min="0" step="1000" value="0" inputmode="numeric"><span class="unit">元</span></div></div>
+
+    <details open>
+      <summary>特別扣除額（選填）</summary>
+      <p class="hint">薪資所得特別扣除額自動計算：每位有薪資者上限 218,000 元（以其薪資為限）。</p>
+      <div class="two">
+        <div class="field"><label for="savings">儲蓄投資特別扣除 <span class="cap">上限 270,000</span></label>
+          <div class="input-wrap"><input type="number" id="savings" min="0" step="1000" value="0" inputmode="numeric"><span class="unit">元</span></div></div>
+        <div class="field"><label for="disabilityCount">身心障礙特別扣除 <span class="cap">每人 218,000</span></label>
+          <div class="input-wrap"><input type="number" id="disabilityCount" min="0" max="20" step="1" value="0" inputmode="numeric"><span class="unit">人</span></div></div>
+        <div class="field"><label for="educationCount">教育學費特別扣除 <span class="cap">每人 25,000</span></label>
+          <div class="input-wrap"><input type="number" id="educationCount" min="0" max="20" step="1" value="0" inputmode="numeric"><span class="unit">人</span></div></div>
+        <div class="field"><label for="ltcCount">長期照顧特別扣除 <span class="cap">每人 120,000</span></label>
+          <div class="input-wrap"><input type="number" id="ltcCount" min="0" max="20" step="1" value="0" inputmode="numeric"><span class="unit">人</span></div></div>
+        <div class="field"><label for="preschoolCount">幼兒學前特別扣除 <span class="cap">6 歲以下：第 1 名 150,000，第 2 名起每名 225,000</span></label>
+          <div class="input-wrap"><input type="number" id="preschoolCount" min="0" max="20" step="1" value="0" inputmode="numeric"><span class="unit">名</span></div></div>
+      </div>
+    </details>
+    <div class="field"><label for="withholding">已扣繳／預繳稅額 <span class="cap">薪資扣繳單上的扣繳稅額合計</span></label>
+      <div class="input-wrap"><input type="number" id="withholding" min="0" step="100" value="0" inputmode="numeric"><span class="unit">元</span></div></div>
+    <div class="row">
+      <button class="btn" id="exampleBtn" type="button">載入範例（雙薪家庭）</button>
+      <button class="btn" id="clearBtn" type="button">全部清除</button>
+    </div>
+  </section>
+</div>
+
+<div class="sticky">
+  <section class="card" aria-label="試算結果">
+    <h2>③ 試算結果</h2>
+    <div class="result-hero">
+      <div class="k">應納稅額（全年）</div>
+      <div class="v" id="taxDue">NT$ 0</div>
+      <div class="refund" id="refundLine"></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="v" id="netIncome">0</div><div class="k">綜合所得淨額</div></div>
+      <div class="kpi"><div class="v" id="totalIncome">0</div><div class="k">綜合所得總額</div></div>
+      <div class="kpi"><div class="v" id="effectiveRate">0%</div><div class="k">有效稅率（應納÷所得總額）</div></div>
+      <div class="kpi"><div class="v" id="marginalRate">5%</div><div class="k">邊際稅率（最高適用級距）</div></div>
+    </div>
+    <table aria-label="扣除明細">
+      <thead><tr><th>項目</th><th>金額（元）</th></tr></thead>
+      <tbody id="detailBody"></tbody>
+    </table>
+  </section>
+
+  <section class="card" aria-label="稅率級距拆解">
+    <h2>稅率級距拆解</h2>
+    <p class="hint">淨額逐級適用 5%／12%／20%／30%／40%，下表為每一級實際課到的金額與稅額。</p>
+    <div class="bar" id="bracketBar" aria-hidden="true"></div>
+    <div class="legend" id="bracketLegend"></div>
+    <table aria-label="級距表" style="margin-top:10px">
+      <thead><tr><th>級距（淨額）</th><th>稅率</th><th>課稅金額</th><th>稅額</th></tr></thead>
+      <tbody id="bracketBody"></tbody>
+    </table>
+  </section>
+</div>
+</div>
+
+<section class="card" aria-label="假設與說明">
+  <h2>適用年度與假設（請先讀）</h2>
+  <ul class="assumptions">
+    <li><strong>年度</strong>：113 年度綜合所得稅（2024 年 1–12 月所得，2025 年 5 月申報）。</li>
+    <li><strong>免稅額</strong>：每人 97,000 元；年滿 70 歲之本人、配偶及受扶養直系尊親屬每人 145,500 元。本試算假設扶養親屬皆符合申報條件，70 歲以上者為直系尊親屬。</li>
+    <li><strong>標準扣除額</strong>：單身 131,000 元、有配偶 262,000 元；列舉扣除額請自行加總（各項目如保險費每人 24,000、購屋借款利息 300,000、房屋租金 180,000 等上限，本站不逐項檢核）。</li>
+    <li><strong>薪資所得特別扣除額</strong>：每位有薪資所得者上限 218,000 元，且不超過其薪資所得；本人與配偶分別計算。</li>
+    <li><strong>其他特別扣除額</strong>：儲蓄投資上限 270,000 元；身心障礙每人 218,000 元；教育學費每人 25,000 元；長期照顧每人 120,000 元；幼兒學前（6 歲以下）第 1 名 150,000 元、第 2 名起每名 225,000 元。</li>
+    <li><strong>稅率級距（淨額）</strong>：590,000 元以下 5%；590,001–1,330,000 元 12%；1,330,001–2,660,000 元 20%；2,660,001–4,980,000 元 30%；4,980,001 元以上 40%（累進差額 0／41,300／147,700／413,700／911,700 元）。</li>
+    <li><strong>股利</strong>：合併計稅可按股利 8.5% 抵減稅額（上限 80,000 元，超過應納稅額部分可退還）；分開計稅按 28% 課徵，不計入淨額。本試算未含股利之健保補充保費。</li>
+    <li><strong>未納入</strong>：基本生活費差額、投資抵減、重購自用住宅扣抵、海外所得最低稅負、夫妻薪資／各類所得分開計稅之最佳化比較等。所得請填「所得總額」（薪資填扣繳憑單給付總額）。</li>
+    <li><strong>退補稅</strong>：應納稅額減已扣繳／預繳稅額；為負數即預估退稅，正數即應補繳。</li>
+  </ul>
+  <div class="warn-box">⚠️ 本站試算僅供參考，不構成稅務建議；實際應納稅額以財政部／國稅局核定為準，申報前請以財政部電子申報繳稅服務網之試算或國稅局公告為準。</div>
+</section>
+
+<footer>
+  綜所稅試算（113 年度）· 試算僅供參考，實際以財政部／國稅局為準。<br>
+  所有計算都在你的瀏覽器完成，不會上傳任何資料。
+</footer>
+</div>
+
+<script>
+"use strict";
+/* ===== 113 年度（2024 所得）參數 ===== */
+var PARAMS = {
+  year: 113, incomeYear: 2024,
+  exemption: 97000, exemptionOver70: 145500,
+  standardSingle: 131000, standardMarried: 262000,
+  salaryDeductionCap: 218000,
+  savingsCap: 270000, disabilityPer: 218000, educationPer: 25000, ltcPer: 120000,
+  preschoolFirst: 150000, preschoolAdditional: 225000,
+  dividendCreditRate: 0.085, dividendCreditCap: 80000, dividendSeparateRate: 0.28
+};
+/* 級距：upTo 為該級淨額上限（Infinity 為最高級），diff 為累進差額 */
+var BRACKETS = [
+  { upTo: 590000,   rate: 0.05, diff: 0 },
+  { upTo: 1330000,  rate: 0.12, diff: 41300 },
+  { upTo: 2660000,  rate: 0.20, diff: 147700 },
+  { upTo: 4980000,  rate: 0.30, diff: 413700 },
+  { upTo: Infinity, rate: 0.40, diff: 911700 }
+];
+
+function num(v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
+function count(v) { return Math.min(20, Math.floor(num(v))); }
+
+/* 逐級拆解：回傳每級 {from,to,rate,taxable,tax} 與總稅額、邊際稅率 */
+function bracketBreakdown(net) {
+  net = Math.max(0, net || 0);
+  var rows = [], prev = 0, tax = 0, marginal = BRACKETS[0].rate;
+  for (var i = 0; i < BRACKETS.length; i++) {
+    var b = BRACKETS[i];
+    var taxable = Math.max(0, Math.min(net, b.upTo) - prev);
+    var t = taxable * b.rate;
+    rows.push({ from: prev, to: b.upTo, rate: b.rate, taxable: taxable, tax: t });
+    tax += t;
+    if (taxable > 0) marginal = b.rate;
+    prev = b.upTo;
+  }
+  return { rows: rows, tax: tax, marginalRate: marginal };
+}
+/* 用累進差額公式交叉驗證：tax = net×rate − diff */
+function taxByFormula(net) {
+  net = Math.max(0, net || 0);
+  for (var i = 0; i < BRACKETS.length; i++) {
+    if (net <= BRACKETS[i].upTo) return Math.max(0, net * BRACKETS[i].rate - BRACKETS[i].diff);
+  }
+  return 0;
+}
+
+function calcTax(input) {
+  input = input || {};
+  var married = input.marital === "married";
+  var salarySelf = num(input.salarySelf), salarySpouse = married ? num(input.salarySpouse) : 0;
+  var other = num(input.otherIncome), dividend = num(input.dividend);
+  var dividendSeparate = dividend > 0 && input.dividendMode === "separate";
+
+  var totalIncome = salarySelf + salarySpouse + other + (dividendSeparate ? 0 : dividend);
+  var grossAll = salarySelf + salarySpouse + other + dividend;
+
+  /* 免稅額：本人(+配偶) + 扶養親屬 */
+  var depUnder = count(input.depUnder70), depOver = count(input.depOver70);
+  var exemptionPeople = (married ? 2 : 1) + depUnder + depOver;
+  var exemption = (married ? 2 : 1) * PARAMS.exemption + depUnder * PARAMS.exemption + depOver * PARAMS.exemptionOver70;
+
+  /* 一般扣除額 */
+  var standard = married ? PARAMS.standardMarried : PARAMS.standardSingle;
+  var itemized = num(input.itemized);
+  var mode = input.deductionMode || "auto";
+  var general, generalKind;
+  if (mode === "standard") { general = standard; generalKind = "standard"; }
+  else if (mode === "itemized") { general = itemized; generalKind = "itemized"; }
+  else if (itemized > standard) { general = itemized; generalKind = "itemized"; }
+  else { general = standard; generalKind = "standard"; }
+
+  /* 特別扣除額 */
+  var salaryDeduction = Math.min(salarySelf, PARAMS.salaryDeductionCap) +
+    (married ? Math.min(salarySpouse, PARAMS.salaryDeductionCap) : 0);
+  var savings = Math.min(num(input.savings), PARAMS.savingsCap);
+  var disability = count(input.disabilityCount) * PARAMS.disabilityPer;
+  var education = count(input.educationCount) * PARAMS.educationPer;
+  var ltc = count(input.ltcCount) * PARAMS.ltcPer;
+  var pre = count(input.preschoolCount);
+  var preschool = pre === 0 ? 0 : PARAMS.preschoolFirst + (pre - 1) * PARAMS.preschoolAdditional;
+  var specialTotal = salaryDeduction + savings + disability + education + ltc + preschool;
+
+  var deductionsTotal = exemption + general + specialTotal;
+  var netIncome = Math.max(0, totalIncome - deductionsTotal);
+
+  var bd = bracketBreakdown(netIncome);
+  var taxBeforeCredit = bd.tax;
+  var dividendCredit = (!dividendSeparate && dividend > 0)
+    ? Math.min(dividend * PARAMS.dividendCreditRate, PARAMS.dividendCreditCap) : 0;
+  var dividendSeparateTax = dividendSeparate ? dividend * PARAMS.dividendSeparateRate : 0;
+  /* 合併計稅之可抵減稅額超過應納稅額時可退還，故應納可為負（退稅） */
+  var taxDue = taxBeforeCredit - dividendCredit + dividendSeparateTax;
+
+  var withholding = num(input.withholding);
+  var balance = taxDue - withholding; /* >0 補稅，<0 退稅 */
+
+  return {
+    married: married, totalIncome: totalIncome, grossAll: grossAll,
+    exemption: exemption, exemptionPeople: exemptionPeople,
+    standard: standard, itemized: itemized, generalDeduction: general, generalKind: generalKind,
+    salaryDeduction: salaryDeduction, savings: savings, disability: disability,
+    education: education, ltc: ltc, preschool: preschool, specialTotal: specialTotal,
+    deductionsTotal: deductionsTotal, netIncome: netIncome,
+    bracketRows: bd.rows, marginalRate: bd.marginalRate,
+    taxBeforeCredit: taxBeforeCredit, dividendCredit: dividendCredit,
+    dividendSeparateTax: dividendSeparateTax, dividendSeparate: dividendSeparate,
+    taxDue: taxDue, withholding: withholding, balance: balance,
+    refund: balance < 0 ? -balance : 0, payable: balance > 0 ? balance : 0,
+    effectiveRate: grossAll > 0 ? taxDue / grossAll : 0,
+    effectiveRateOnNet: netIncome > 0 ? taxDue / netIncome : 0
+  };
+}
+
+function fmt(n) {
+  var r = Math.round(n);
+  return (r < 0 ? "-" : "") + Math.abs(r).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+/* ===== UI ===== */
+var $ = function (id) { return document.getElementById(id); };
+var state = { marital: "single", deductionMode: "auto", dividendMode: "combined" };
+var FIELDS = ["salarySelf","salarySpouse","otherIncome","dividend","depUnder70","depOver70",
+  "itemized","savings","disabilityCount","educationCount","ltcCount","preschoolCount","withholding"];
+var BAR_COLORS = ["#38bdf8","#818cf8","#a78bfa","#f472b6","#ef4444"];
+
+function segInit(id, key) {
+  var el = $(id);
+  Array.prototype.forEach.call(el.querySelectorAll("button"), function (b) {
+    b.addEventListener("click", function () {
+      state[key] = b.getAttribute("data-v");
+      Array.prototype.forEach.call(el.querySelectorAll("button"), function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      render();
+    });
+  });
+}
+function readInput() {
+  var o = { marital: state.marital, deductionMode: state.deductionMode, dividendMode: state.dividendMode };
+  FIELDS.forEach(function (f) { o[f] = parseFloat($(f).value) || 0; });
+  return o;
+}
+function render() {
+  var married = state.marital === "married";
+  $("salarySpouseField").style.display = married ? "" : "none";
+  $("dividendModeField").style.display = (parseFloat($("dividend").value) || 0) > 0 ? "" : "none";
+  var r = calcTax(readInput());
+
+  $("taxDue").textContent = "NT$ " + fmt(r.taxDue);
+  var rl = $("refundLine");
+  if (r.balance < 0) { rl.textContent = "預估退稅 NT$ " + fmt(r.refund); rl.style.color = "#bbf7d0"; }
+  else if (r.balance > 0) { rl.textContent = r.withholding > 0 ? "預估補稅 NT$ " + fmt(r.payable) : "（未填扣繳，補稅估計同應納稅額）"; rl.style.color = "#fecaca"; }
+  else { rl.textContent = "不退不補"; rl.style.color = "#fff"; }
+
+  $("netIncome").textContent = fmt(r.netIncome);
+  $("totalIncome").textContent = fmt(r.totalIncome);
+  $("effectiveRate").textContent = (r.effectiveRate * 100).toFixed(2) + "%";
+  $("marginalRate").textContent = Math.round(r.marginalRate * 100) + "%";
+
+  var rows = [
+    ["綜合所得總額", r.totalIncome],
+    ["免稅額（" + r.exemptionPeople + " 人）", -r.exemption],
+    [(r.generalKind === "standard" ? "標準扣除額" : "列舉扣除額"), -r.generalDeduction],
+    ["薪資所得特別扣除額", -r.salaryDeduction]
+  ];
+  if (r.savings) rows.push(["儲蓄投資特別扣除額", -r.savings]);
+  if (r.disability) rows.push(["身心障礙特別扣除額", -r.disability]);
+  if (r.education) rows.push(["教育學費特別扣除額", -r.education]);
+  if (r.ltc) rows.push(["長期照顧特別扣除額", -r.ltc]);
+  if (r.preschool) rows.push(["幼兒學前特別扣除額", -r.preschool]);
+  rows.push(["綜合所得淨額", r.netIncome, true]);
+  rows.push(["依級距計算稅額", r.taxBeforeCredit]);
+  if (r.dividendCredit) rows.push(["股利可抵減稅額（8.5%）", -r.dividendCredit]);
+  if (r.dividendSeparateTax) rows.push(["股利分開計稅（28%）", r.dividendSeparateTax]);
+  rows.push(["應納稅額", r.taxDue, true]);
+  if (r.withholding) {
+    rows.push(["已扣繳／預繳稅額", -r.withholding]);
+    rows.push([r.balance >= 0 ? "應補繳稅額" : "應退稅額", Math.abs(r.balance), true]);
+  }
+  $("detailBody").innerHTML = rows.map(function (row) {
+    return '<tr' + (row[2] ? ' class="total"' : "") + "><td>" + row[0] + "</td><td>" + fmt(row[1]) + "</td></tr>";
+  }).join("");
+
+  $("bracketBody").innerHTML = r.bracketRows.map(function (b) {
+    var range = fmt(b.from + (b.from ? 1 : 0)) + " – " + (b.to === Infinity ? "以上" : fmt(b.to));
+    return "<tr><td>" + range + "</td><td>" + Math.round(b.rate * 100) + "%</td><td>" +
+      fmt(b.taxable) + "</td><td>" + fmt(b.tax) + "</td></tr>";
+  }).join("") + '<tr class="total"><td>合計</td><td></td><td>' + fmt(r.netIncome) + "</td><td>" + fmt(r.taxBeforeCredit) + "</td></tr>";
+
+  var bar = $("bracketBar"), legend = $("bracketLegend");
+  bar.innerHTML = ""; legend.innerHTML = "";
+  r.bracketRows.forEach(function (b, i) {
+    if (b.taxable <= 0 || r.netIncome <= 0) return;
+    var d = document.createElement("div");
+    d.style.width = (b.taxable / r.netIncome * 100) + "%";
+    d.style.background = BAR_COLORS[i];
+    bar.appendChild(d);
+    var s = document.createElement("span");
+    s.innerHTML = "<i style='background:" + BAR_COLORS[i] + "'></i>" + Math.round(b.rate * 100) + "% 級距 " + fmt(b.taxable) + " 元";
+    legend.appendChild(s);
+  });
+  if (r.netIncome <= 0) legend.innerHTML = "<span>淨額為 0，不課稅。</span>";
+  return r;
+}
+
+function setSeg(id, key, value) {
+  state[key] = value;
+  Array.prototype.forEach.call($(id).querySelectorAll("button"), function (b) {
+    b.setAttribute("aria-pressed", b.getAttribute("data-v") === value ? "true" : "false");
+  });
+}
+function init() {
+  segInit("maritalSeg", "marital");
+  segInit("deductSeg", "deductionMode");
+  segInit("dividendSeg", "dividendMode");
+  FIELDS.forEach(function (f) { $(f).addEventListener("input", render); });
+  $("clearBtn").addEventListener("click", function () {
+    FIELDS.forEach(function (f) { $(f).value = 0; });
+    setSeg("maritalSeg", "marital", "single");
+    setSeg("deductSeg", "deductionMode", "auto");
+    setSeg("dividendSeg", "dividendMode", "combined");
+    render();
+  });
+  $("exampleBtn").addEventListener("click", function () {
+    setSeg("maritalSeg", "marital", "married");
+    var vals = { salarySelf: 1200000, salarySpouse: 900000, otherIncome: 30000, dividend: 100000,
+      depUnder70: 2, depOver70: 1, itemized: 180000, savings: 30000, disabilityCount: 0,
+      educationCount: 0, ltcCount: 0, preschoolCount: 2, withholding: 60000 };
+    Object.keys(vals).forEach(function (k) { $(k).value = vals[k]; });
+    render();
+  });
+  render();
+}
+document.addEventListener("DOMContentLoaded", init);
+
+window.__app = {
+  PARAMS: PARAMS, BRACKETS: BRACKETS,
+  bracketBreakdown: bracketBreakdown, taxByFormula: taxByFormula,
+  calcTax: calcTax, fmt: fmt, render: render, readInput: readInput
+};
+</script>
+</body>
+</html>
